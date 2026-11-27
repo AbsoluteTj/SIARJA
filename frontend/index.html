@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArchiveHub</title>
+    <link rel="stylesheet" href="frontend/styles/style.css"> 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="/" class="logo">
+                <img src="frontend/images/logo.png" alt="Logo" class="logo-icon">
+                SIARJA
+            </a>
+            <nav class="header-nav">
+                <a href="/">Home</a>
+                <a href="/arsip/">Archives</a>
+                <a href="/admin/" class="btn-login-nav">Login Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <h1>Selamat Datang di SIARJA</h1>
+                <p>Gerbang Anda untuk menjelajahi ribuan arsip dari berbagai bidang dan era.</p>
+
+                <div class="card-grid">
+                    <div class="card stat-card">
+                        <p class="label">Total Arsip</p>
+                        <p id="totalArsips" style="font-size: 2.5rem; margin-top: 0.5rem; font-family: monospace; color: var(--accent-color);">-</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p class="copyright">&copy; 2026 SIARJA - Sistem Informasi Arsip Jombang. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="frontend/scripts/home.js"></script>
+</body>
+</html>

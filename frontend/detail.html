@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Arsip</title>
+    <link rel="stylesheet" href="/frontend/styles/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="/" class="logo">
+                <img src="/frontend/images/logo.png" alt="Logo" class="logo-icon">
+                SIARJA
+            </a>
+            <nav class="header-nav">
+                <a href="/">Home</a>
+                <a href="/arsip/">Archives</a>
+                <a href="/admin/" class="btn-login-nav">Login Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="page-title">Detail Arsip</h2>
+        
+        <div class="detail-card">
+            <h3 style="font-size: 1.5rem; color: var(--secondary-color); text-align: left;" id="uraian_informasi_title"></h3>
+            
+            <p><strong>Nomor Berkas:</strong> <span id="nomor_berkas"></span></p>
+            <p><strong>Kode Klasifikasi:</strong> <span id="kode_klasifikasi"></span></p>
+            <p><strong>Kurun Waktu:</strong> <span id="kurun_waktu"></span></p>
+            <p><strong>Jumlah:</strong> <span id="jumlah"></span></p>
+            <p><strong>Tingkat Perkembangan:</strong> <span id="tingkat_perkembangan"></span></p>
+            <p><strong>Keterangan:</strong> <span id="keterangan"></span></p>
+            <p><strong>Nomor Definitif Boks:</strong> <span id="nomor_definitif_boks"></span></p>
+            <p><strong>Lokasi Simpan:</strong> <span id="lokasi_simpan"></span></p>
+            <p><strong>Jangka Simpan:</strong> <span id="jangka_simpan"></span></p>
+            <p><strong>Nasib Akhir:</strong> <span id="nasib_akhir"></span></p>
+            <p><strong>Rak Arsip:</strong> <span id="rak_arsip"></span></p>
+            <p><strong>Kategori Arsip:</strong> <span id="kategori_arsip"></span></p>
+            <p><strong>Tanggal Unggah:</strong> <span id="tanggal_unggah"></span></p>
+            
+            <div id="file_lampiran_container" style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 2rem;">
+                </div>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <a href="/arsip/" class="btn btn-secondary">Kembali ke Daftar</a>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="container footer-content">
+            <p class="copyright">&copy; 2026 SIARJA - Sistem Informasi Arsip Jombang. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/frontend/scripts/detail.js"></script>
+</body>
+</html>

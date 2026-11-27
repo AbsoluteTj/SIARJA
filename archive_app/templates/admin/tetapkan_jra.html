@@ -1,0 +1,23 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrahead %}{{ block.super }}{{ form.media }}{% endblock %}
+
+{% block content %}
+<div id="content-main" style="padding: 20px; background: #fff; border-radius: 4px; box-shadow: 0 0 10px rgba(0,0,0,0.05);">
+    <h2 style="margin-top: 0;">Tetapkan jenis arsip (JRA)</h2>
+    <p><b>{{ jumlah }}</b> arsip terpilih akan dihubungkan ke <b>satu</b> jenis JRA yang sama.
+       Klik kotak di bawah, lalu ketik kata kunci untuk mencari (misalnya &ldquo;cuti&rdquo; atau &ldquo;pelantikan&rdquo;).</p>
+    <form method="post" action="{{ post_url }}">
+        {% csrf_token %}
+        {{ form.ids }}
+        {{ form.non_field_errors }}
+        <div style="margin: 14px 0;">
+            {{ form.jra.errors }}
+            <label style="font-weight: bold; display: block; margin-bottom: 6px;">{{ form.jra.label }}</label>
+            {{ form.jra }}
+        </div>
+        <button type="submit" class="default" style="padding: 10px 20px;">Terapkan ke {{ jumlah }} arsip</button>
+        <a href="{{ kembali }}" style="margin-left: 12px;">Batal</a>
+    </form>
+</div>
+{% endblock %}

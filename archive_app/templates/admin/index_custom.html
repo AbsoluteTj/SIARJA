@@ -1,0 +1,23 @@
+{% extends "admin/index.html" %}
+{% block content %}
+{% if perms.archive_app.view_arsip %}
+<div id="content-main">
+  <div class="module">
+    <table>
+      <caption>Sistem Pakar</caption>
+      {% if perms.archive_app.change_arsip %}
+      <tr>
+        <th scope="row"><a href="{% url 'admin:penentuan_status_pakar' %}">Penentuan Status Akhir Arsip</a></th>
+        <td><a href="{% url 'admin:penentuan_status_pakar' %}" class="viewlink">Buka</a></td>
+      </tr>
+      {% endif %}
+      <tr>
+        <th scope="row"><a href="{% url 'admin:daftar_arsip_musnah' %}">Daftar Arsip Musnah</a></th>
+        <td><a href="{% url 'admin:daftar_arsip_musnah' %}" class="viewlink">Buka</a></td>
+      </tr>
+    </table>
+  </div>
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}

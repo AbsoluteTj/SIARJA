@@ -1,0 +1,15 @@
+<style>
+.siarja-layout { display: flex; gap: 20px; align-items: flex-start; }
+.siarja-menu { flex: 0 0 190px; background: #f1f1f1; border: 1px solid #ddd; border-radius: 4px; padding: 10px 0; min-height: 340px; display: flex; flex-direction: column; }
+.siarja-menu a, .siarja-menu button { display: block; padding: 10px 16px; color: #333; text-decoration: none; font-size: 14px; background: none; border: 0; text-align: left; width: 100%; cursor: pointer; box-sizing: border-box; }
+.siarja-menu a:hover, .siarja-menu button:hover { background: #e6e6e6; }
+.siarja-menu a.aktif { background: #fff; border: 1px solid #333; margin: 0 8px; width: calc(100% - 16px); padding: 9px 8px; font-weight: bold; }
+.siarja-menu form.keluar { margin-top: auto; border-top: 1px solid #ddd; padding-top: 6px; }
+.siarja-main { flex: 1; min-width: 0; }
+</style>
+<nav class="siarja-menu">
+  {% if perms.archive_app.view_arsip %}<a href="{% url 'admin:archive_app_arsip_changelist' %}" class="{% if menu_aktif == 'data' %}aktif{% endif %}">Data arsip</a>{% endif %}
+  {% if perms.archive_app.change_arsip %}<a href="{% url 'admin:penentuan_status_pakar' %}" class="{% if menu_aktif == 'pakar' %}aktif{% endif %}">Penentuan status akhir</a>{% endif %}
+  {% if perms.archive_app.view_arsip %}<a href="{% url 'admin:daftar_arsip_musnah' %}" class="{% if menu_aktif == 'musnah' %}aktif{% endif %}">Daftar arsip musnah</a>{% endif %}
+  <form method="post" action="{% url 'admin:logout' %}" class="keluar">{% csrf_token %}<button type="submit">Keluar</button></form>
+</nav>

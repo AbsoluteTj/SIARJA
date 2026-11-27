@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Arsip</title>
+    <link rel="stylesheet" href="/frontend/styles/style.css"> 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="/" class="logo">
+                <img src="/frontend/images/logo.png" alt="Logo" class="logo-icon">
+                SIARJA
+            </a>
+            <nav class="header-nav">
+                <a href="/">Home</a>
+                <a href="/arsip/">Archives</a>
+                <a href="/admin/" class="btn-login-nav">Login Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="page-title">Daftar Arsip</h2>
+
+        <div class="filter-controls">
+            <input type="text" id="searchInput" class="form-control" placeholder="Cari berdasarkan kata kunci...">
+            <select id="rakFilter" class="form-select">
+                <option value="">Semua Rak</option>
+                <option value="Rak A">Rak A</option>
+                <option value="Rak B">Rak B</option>
+                <option value="Rak C">Rak C</option>
+                <option value="Rak D">Rak D</option>
+                <option value="Rak E">Rak E</option>
+                <option value="Rak F">Rak F</option>
+                <option value="Rak G">Rak G</option>
+                <option value="Rak H">Rak H</option>
+                <option value="Rak I">Rak I</option>
+                <option value="Rak J">Rak J</option>
+                <option value="Rak K">Rak K</option>
+            </select>
+            <select id="tahunFilter" class="form-select">
+                <option value="">Semua Tahun</option>
+            </select>
+            
+        </div>
+
+        <div class="table-container">
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Nomor Berkas</th>
+                        <th>Uraian Informasi</th>
+                        <th>Kurun Waktu</th>
+                        <th>Rak</th>
+                        <th>Kategori</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="arsipList">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="container footer-content">
+            <p class="copyright">&copy; 2026 SIARJA - Sistem Informasi Arsip Jombang. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/frontend/scripts/arsip.js"></script>
+</body>
+</html>

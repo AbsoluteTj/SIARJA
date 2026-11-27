@@ -1,0 +1,77 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<div class="siarja-layout">
+{% include "admin/_menu_siarja.html" with menu_aktif="musnah" %}
+<div class="siarja-main" style="padding: 20px; background: #fff; border-radius: 4px; box-shadow: 0 0 10px rgba(0,0,0,0.05);">
+    <h2 style="margin: 0 0 6px 0;">Daftar arsip musnah</h2>
+    <p style="color: #555; margin: 0 0 14px 0;">
+        <b>{{ total }}</b> arsip berstatus Musnah &middot;
+        <b>{{ selesai }}</b> sudah tercatat berita acara &middot;
+        <b>{{ menunggu }}</b> menunggu pelaksanaan
+    </p>
+
+    <form method="get" style="margin-bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <input type="text" name="q" value="{{ q }}" placeholder="Cari nomor atau jenis arsip" style="flex: 1; min-width: 220px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+        <select name="status" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+            <option value="">Semua status</option>
+            <option value="selesai" {% if status == 'selesai' %}selected{% endif %}>Sudah dimusnahkan</option>
+            <option value="menunggu" {% if status == 'menunggu' %}selected{% endif %}>Menunggu pelaksanaan</option>
+        </select>
+        <button type="submit" class="default" style="padding: 8px 16px;">Cari</button>
+    </form>
+
+    {% if bisa_mencatat and menunggu %}
+    <p style="background: #f8f9fa; border: 1px solid #ddd; border-radius: 4px; padding: 10px; margin: 0 0 14px 0;">
+        <a href="{% url 'admin:archive_app_arsip_changelist' %}?nasib_akhir=Musnah&amp;berita_acara__isempty=1"><b>Catat berita acara pemusnahan</b></a>
+        ({{ menunggu }} arsip menunggu). Di halaman itu centang kotak paling atas, pilih Action
+        &ldquo;Catat berita acara pemusnahan&rdquo;, lalu klik Go.
+    </p>
+    {% endif %}
+
+    <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background: #f1f1f1;">
+                <th style="border: 1px solid #999; padding: 8px; text-align: left;">No. arsip</th>
+                <th style="border: 1px solid #999; padding: 8px; text-align: left;">Jenis arsip</th>
+                <th style="border: 1px solid #999; padding: 8px; text-align: left;">Tahun</th>
+                <th style="border: 1px solid #999; padding: 8px; text-align: left;">Tanggal musnah</th>
+                <th style="border: 1px solid #999; padding: 8px; text-align: left;">No. berita acara</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for a in halaman %}
+            <tr>
+                <td style="border: 1px solid #999; padding: 8px; white-space: nowrap;"><a href="{% url 'admin:archive_app_arsip_change' a.pk %}">{{ a.nomor_berkas }}</a></td>
+                <td style="border: 1px solid #999; padding: 8px;">
+                    {{ a.uraian_informasi }}
+                    {% if a.jra %}<div style="color: #777; font-size: 12px;">JRA: {{ a.jra.jenis_arsip|truncatechars:90 }}</div>{% endif %}
+                </td>
+                <td style="border: 1px solid #999; padding: 8px;">{{ a.kurun_waktu }}</td>
+                <td style="border: 1px solid #999; padding: 8px;">
+                    {% if a.berita_acara %}{{ a.berita_acara.tanggal_pemusnahan|date:"d M Y" }}{% else %}<span style="color: #999;">Menunggu pelaksanaan</span>{% endif %}
+                </td>
+                <td style="border: 1px solid #999; padding: 8px;">
+                    {% if a.berita_acara %}
+                        {% if a.berita_acara.dokumen %}<a href="{{ a.berita_acara.dokumen.url }}" target="_blank">{{ a.berita_acara.nomor }}</a>{% else %}{{ a.berita_acara.nomor }}{% endif %}
+                    {% else %}-{% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5" style="border: 1px solid #999; padding: 16px; text-align: center; color: #777;">Belum ada arsip berstatus Musnah{% if q or status %} yang cocok dengan pencarian{% endif %}.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+
+    {% if halaman.paginator.num_pages > 1 %}
+    <p style="margin-top: 14px;">
+        {% if halaman.has_previous %}<a href="?q={{ q|urlencode }}&amp;status={{ status }}&amp;page={{ halaman.previous_page_number }}">&laquo; Sebelumnya</a>{% endif %}
+        &nbsp; Halaman {{ halaman.number }} dari {{ halaman.paginator.num_pages }} &nbsp;
+        {% if halaman.has_next %}<a href="?q={{ q|urlencode }}&amp;status={{ status }}&amp;page={{ halaman.next_page_number }}">Berikutnya &raquo;</a>{% endif %}
+    </p>
+    {% endif %}
+</div>
+</div>
+{% endblock %}

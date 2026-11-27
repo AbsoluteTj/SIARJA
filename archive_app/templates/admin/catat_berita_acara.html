@@ -1,0 +1,31 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<div id="content-main" style="padding: 20px; background: #fff; border-radius: 4px; box-shadow: 0 0 10px rgba(0,0,0,0.05);">
+    <h2 style="margin-top: 0;">Catat berita acara pemusnahan</h2>
+    <p>Nomor dan tanggal ini akan dicatat untuk <b>{{ jumlah }}</b> arsip berstatus Musnah yang dipilih.
+       Cukup diisi <b>sekali</b>. Unggah PDF bersifat opsional.</p>
+    <form method="post" action="{{ post_url }}" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.ids }}
+        {{ form.non_field_errors }}
+        <div style="margin: 12px 0;">
+            {{ form.nomor.errors }}
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">{{ form.nomor.label }}</label>
+            {{ form.nomor }}
+        </div>
+        <div style="margin: 12px 0;">
+            {{ form.tanggal_pemusnahan.errors }}
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">{{ form.tanggal_pemusnahan.label }}</label>
+            {{ form.tanggal_pemusnahan }}
+        </div>
+        <div style="margin: 12px 0;">
+            {{ form.dokumen.errors }}
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">{{ form.dokumen.label }}</label>
+            {{ form.dokumen }}
+        </div>
+        <button type="submit" class="default" style="padding: 10px 20px;">Simpan berita acara</button>
+        <a href="{{ kembali }}" style="margin-left: 12px;">Batal</a>
+    </form>
+</div>
+{% endblock %}
