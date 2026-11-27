@@ -43,7 +43,7 @@ Tidak diperlukan database eksternal seperti MySQL atau XAMPP karena SIARJA mengg
 #### 1. Clone Repositori & Masuk ke Folder Proyek
 Buka terminal (PowerShell / Command Prompt / Bash):
 ```bash
-git clone <URL_REPOSITORI_SIARJA>
+git clone https://github.com/AbsoluteTj/SIARJA.git
 cd SIARJA
 ```
 
