@@ -9,8 +9,8 @@ Sistem ini mengimplementasikan aturan **Jadwal Retensi Arsip (JRA)** berdasarkan
 ## 1. Ringkasan Stack Teknologi & Peran Pengguna
 
 ### Stack Teknologi
-- **Backend**: Python 3.12+, Django 5.2.6, Django REST Framework (DRF) 3.16.1, `django-filter`, `django-cors-headers`.
-- **Database**: MySQL via XAMPP (port default `3306`) menggunakan konektor `pymysql` dan modul `cryptography`.
+- **Backend**: Python 3.10+, Django 5.2.6, Django REST Framework (DRF) 3.16.1, `django-filter`, `django-cors-headers`.
+- **Database**: SQLite (`db.sqlite3` bawaan Django stdlib, tanpa dependensi server DB eksternal).
 - **Frontend Publik**: HTML5 semantic, Vanilla CSS3, Modern JavaScript (Fetch API asynchronous), Google Fonts (Poppins & Roboto).
 - **Admin Dashboard**: Django Admin kustom (dilengkapi menu Sistem Pakar, Penetapan JRA massal, Berita Acara Pemusnahan, dan visualisasi status arsip).
 
@@ -33,7 +33,8 @@ Sistem ini mengimplementasikan aturan **Jadwal Retensi Arsip (JRA)** berdasarkan
 Pastikan perangkat Anda telah terpasang:
 - **Git** (versi 2.30+).
 - **Python** (versi 3.10, 3.11, atau 3.12).
-- **XAMPP** dengan modul Apache dan MySQL (MariaDB).
+
+Tidak diperlukan database eksternal seperti MySQL atau XAMPP karena SIARJA menggunakan database bawaan SQLite.
 
 ---
 
@@ -65,32 +66,15 @@ Pastikan `pip` telah diperbarui, lalu instal pustaka yang dibutuhkan:
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
-*Catatan: `requirements.txt` sudah mencakup `Django`, `djangorestframework`, `django-filter`, `django-cors-headers`, `pymysql`, dan `cryptography`.*
 
-#### 4. Siapkan Database MySQL di XAMPP
-1. Buka aplikasi **XAMPP Control Panel**.
-2. Klik tombol **Start** pada modul **MySQL** (pastikan berjalan di port default `3306`).
-3. Buka browser ke `http://localhost/phpmyadmin/` atau jalankan via terminal client MySQL:
-   ```sql
-   CREATE DATABASE siarja_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   ```
-4. Konfigurasi default di `my_archive_project/settings.py`:
-   - Database Name: `siarja_db`
-   - User: `root`
-   - Password: `""` (kosong)
-   - Host: `127.0.0.1`
-   - Port: `3306`
-
-*(Opsional: Anda dapat menyesuaikan konfigurasi database menggunakan variabel lingkungan seperti `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, dan `DB_PORT`).*
-
-#### 5. Jalankan Migrasi Database
-Buat dan terapkan seluruh tabel kearsipan ke MySQL:
+#### 4. Jalankan Migrasi Database SQLite
+Buat dan terapkan seluruh skema tabel kearsipan ke file `db.sqlite3` lokal:
 ```bash
 python manage.py makemigrations
 python manage.py migrate
 ```
 
-#### 6. Siapkan Peran Pengguna & Impor Data Master (CSV)
+#### 5. Siapkan Peran Pengguna & Impor Data Master (CSV)
 Jalankan perintah kustom bawaan proyek secara berurutan:
 
 1. **Membuat grup peran hak akses dan akun default**:
@@ -106,7 +90,7 @@ Jalankan perintah kustom bawaan proyek secara berurutan:
    python manage.py import_arsip DPA_2012_contoh_26arsip.csv
    ```
 
-#### 7. Jalankan Server Pengembangan
+#### 6. Jalankan Server Pengembangan
 ```bash
 python manage.py runserver
 ```
@@ -142,8 +126,8 @@ SIARJA/
 ├── venv/                           # Virtual environment Python lokal
 │
 ├── my_archive_project/             # Konfigurasi inti proyek Django
-│   ├── __init__.py                 # Inisialisasi konektor pymysql.install_as_MySQLdb()
-│   ├── settings.py                 # Pengaturan database MySQL, aplikasi terpasang, media root, & CORS
+│   ├── __init__.py                 # Inisialisasi package Django
+│   ├── settings.py                 # Pengaturan database SQLite, aplikasi terpasang, media root, & CORS
 │   ├── urls.py                     # Router URL utama (Admin, API endpoints, dan serving halaman statis)
 │   ├── wsgi.py                     # Entry point server WSGI
 │   └── asgi.py                     # Entry point server ASGI
@@ -188,8 +172,7 @@ SIARJA/
 
 | File / Folder | Fungsi Utama |
 |---|---|
-| `my_archive_project/__init__.py` | Mendaftarkan `pymysql.install_as_MySQLdb()` agar Django mengenali driver `pymysql` sebagai `MySQLdb` tanpa perlu kompilasi native C. |
-| `my_archive_project/settings.py` | Mengatur parameter koneksi MySQL XAMPP (`siarja_db`), registrasi aplikasi, konfigurasi `MEDIA_ROOT` untuk unggahan berkas, dan `CORS_ALLOW_ALL_ORIGINS`. |
+| `my_archive_project/settings.py` | Mengatur parameter koneksi SQLite (`db.sqlite3`), registrasi aplikasi, konfigurasi `MEDIA_ROOT` untuk unggahan berkas, dan `CORS_ALLOW_ALL_ORIGINS`. |
 | `archive_app/models.py` | Memuat entitas `JRA` (retensi aktif, inaktif, klausul), `Arsip` (metadata fisik & logis arsip), `BeritaAcara` (dokumen pemusnahan resmi), dan `KeputusanStatus` (jejak inferensi pakar). |
 | `archive_app/services.py` | Mengimplementasikan fungsi `hitung_status_akhir_arsip()` yang mengeksekusi inferensi Forward Chaining (R1 – R9) berdasarkan umur arsip dan fakta hukum/operasional. |
 | `archive_app/admin.py` | Mengatur hak akses peran, filter arsip, aksi massal penetapan JRA, pengalihan otomatis akun Kepala Dinas, serta integrasi halaman berita acara pemusnahan. |
@@ -203,7 +186,7 @@ SIARJA/
 [ Dataset CSV: JRA & Arsip ]
          │
          ▼ (via management commands)
-[ Database MySQL: siarja_db ]
+[ Database SQLite: db.sqlite3 ]
          │
          ├─────────────────────────────────────────┐
          ▼                                         ▼
@@ -255,12 +238,19 @@ Inferensi penentuan status akhir arsip diimplementasikan pada `archive_app/servi
 
 ## 5. Catatan Penting & Troubleshooting (Notes)
 
-1. **Pastikan Layanan MySQL XAMPP Aktif**
-   - Sebelum menjalankan `python manage.py runserver`, pastikan MySQL pada XAMPP Control Panel dalam keadaan status **Running** (indikator hijau, port 3306).
-   - Jika MySQL tidak aktif, Django akan menampilkan pesan error kegagalan koneksi soket (`Can't connect to MySQL server on '127.0.0.1'`).
+1. **Database SQLite & Git (.gitignore)**
+   - Berkas database `db.sqlite3` sengaja dimasukkan ke dalam `.gitignore` (termasuk file temporary `db.sqlite3-journal`, `db.sqlite3-wal`, dan `db.sqlite3-shm`) agar data lokal dan pengujian tidak mengotori repositori Git.
+   - Setiap kali melakukan `git clone` di mesin baru, cukup jalankan `python manage.py migrate` dan perintah seeding (`siapkan_peran`, `import_jra`, `import_arsip`) untuk langsung mendapatkan basis data siap pakai.
 
-2. **Driver Database Python (PyMySQL)**
-   - Proyek ini menggunakan `pymysql` yang dikonfigurasi melalui `pymysql.install_as_MySQLdb()` pada `my_archive_project/__init__.py`. Hal ini memungkinkan proyek berjalan mulus di Windows tanpa membutuhkan instalasi kompilator C++ untuk `mysqlclient`.
+2. **Cara Mereset Database Lokal dari Awal**
+   - Jika ingin mengulang atau membersihkan data dari nol, cukup hapus berkas `db.sqlite3`:
+     ```powershell
+     Remove-Item db.sqlite3 -Force
+     python manage.py migrate
+     python manage.py siapkan_peran
+     python manage.py import_jra
+     python manage.py import_arsip DPA_2012_contoh_26arsip.csv
+     ```
 
 3. **Keamanan Kredensial di Lingkungan Produksi**
    - Password default (`Admin123!` dan `Kepala123!`) **hanya ditujukan untuk demonstrasi lokal dan pengujian**.
@@ -271,12 +261,9 @@ Inferensi penentuan status akhir arsip diimplementasikan pada `archive_app/servi
      ```
    - Selalu atur `DEBUG = False` di `settings.py` dan tetapkan `SECRET_KEY` unik melalui *environment variables*.
 
-4. **Direktori Media dan Pengabaian Git (.gitignore)**
-   - Direktori `media/` dan `venv/` masuk dalam `.gitignore` agar file unggahan lokal dan lingkungan virtual tidak tercampur ke riwayat git.
+4. **Direktori Media dan Berkas Unggahan**
+   - Direktori `media/` masuk dalam `.gitignore` agar file unggahan lokal dan lingkungan virtual tidak tercampur ke riwayat git.
    - Jika berkas lampiran tidak ditemukan saat diunduh, pastikan file fisik lampiran tersimpan di folder `media/lampiran/` atau `media/berita_acara/`.
 
-5. **Urutan Eksekusi Perintah Awal**
-   - Pastikan database kosong sudah dibuat di MySQL (`siarja_db`) **sebelum** menjalankan `python manage.py migrate`.
-   - Jalankan `python manage.py siapkan_peran` sebelum mengelola akun staf agar grup izin `Admin (Arsiparis)` dan `Kepala Dinas` terdaftar dengan benar pada database.
 
 

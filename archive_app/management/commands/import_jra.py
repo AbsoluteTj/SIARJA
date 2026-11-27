@@ -2,8 +2,10 @@ import csv
 import re
 
 from django.core.management.base import BaseCommand, CommandError
+from django.db import transaction
 
 from archive_app.models import JRA
+
 
 TAHUN = re.compile(r'(\d+)\s*Tahun', re.IGNORECASE)
 HANYA_TAHUN = re.compile(r'(?:\s*\d+\s*Tahun\s*)+', re.IGNORECASE)
@@ -77,31 +79,33 @@ class Command(BaseCommand):
 
         baru = diperbarui = judul = 0
         hitung = {'bersih': 0, 'bersyarat': 0, 'perlu_dicek': 0}
-        for no, r in enumerate(baris, start=1):
-            if not (r['retensi_aktif'].strip() or r['retensi_inaktif'].strip() or r['keterangan'].strip()):
-                judul += 1          # baris judul/kelompok, bukan data JRA
-                continue
-            aktif, s1, c1 = baca_retensi(r['retensi_aktif'])
-            inaktif, s2, c2 = baca_retensi(r['retensi_inaktif'])
-            ket, s3, c3 = baca_keterangan(r['keterangan'])
-            status = max((s1, s2, s3), key=lambda s: URUTAN[s])
-            catatan = '; '.join(x for x in (
-                f'aktif: {c1}' if c1 else '', f'inaktif: {c2}' if c2 else '', f'keterangan: {c3}' if c3 else '') if x)
-            obj, dibuat = JRA.objects.update_or_create(
-                baris_csv=no,
-                defaults=dict(
-                    halaman=r.get('halaman', '').strip(), bagian=r.get('bagian', '').strip(),
-                    subbagian=r.get('subbagian', '').strip(), nomor=r.get('no', '').strip(),
-                    jenis_arsip=rapikan(r['jenis_arsip']),
-                    retensi_aktif_teks=rapikan(r['retensi_aktif']),
-                    retensi_inaktif_teks=rapikan(r['retensi_inaktif']),
-                    keterangan_teks=rapikan(r['keterangan']),
-                    retensi_aktif=aktif, retensi_inaktif=inaktif, keterangan_jra=ket,
-                    status_baca=status, catatan=catatan,
-                ))
-            baru += dibuat
-            diperbarui += (not dibuat)
-            hitung[status] += 1
+        with transaction.atomic():
+            for no, r in enumerate(baris, start=1):
+                if not (r['retensi_aktif'].strip() or r['retensi_inaktif'].strip() or r['keterangan'].strip()):
+                    judul += 1          # baris judul/kelompok, bukan data JRA
+                    continue
+                aktif, s1, c1 = baca_retensi(r['retensi_aktif'])
+                inaktif, s2, c2 = baca_retensi(r['retensi_inaktif'])
+                ket, s3, c3 = baca_keterangan(r['keterangan'])
+                status = max((s1, s2, s3), key=lambda s: URUTAN[s])
+                catatan = '; '.join(x for x in (
+                    f'aktif: {c1}' if c1 else '', f'inaktif: {c2}' if c2 else '', f'keterangan: {c3}' if c3 else '') if x)
+                obj, dibuat = JRA.objects.update_or_create(
+                    baris_csv=no,
+                    defaults=dict(
+                        halaman=r.get('halaman', '').strip(), bagian=r.get('bagian', '').strip(),
+                        subbagian=r.get('subbagian', '').strip(), nomor=r.get('no', '').strip(),
+                        jenis_arsip=rapikan(r['jenis_arsip']),
+                        retensi_aktif_teks=rapikan(r['retensi_aktif']),
+                        retensi_inaktif_teks=rapikan(r['retensi_inaktif']),
+                        keterangan_teks=rapikan(r['keterangan']),
+                        retensi_aktif=aktif, retensi_inaktif=inaktif, keterangan_jra=ket,
+                        status_baca=status, catatan=catatan,
+                    ))
+                baru += dibuat
+                diperbarui += (not dibuat)
+                hitung[status] += 1
+
 
         self.stdout.write(self.style.SUCCESS('Import JRA selesai.'))
         self.stdout.write(f'  Data baru        : {baru}')
