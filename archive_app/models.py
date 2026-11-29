@@ -81,8 +81,7 @@ class BeritaAcara(models.Model):
     tanggal_pemusnahan = models.DateField(verbose_name='Tanggal pemusnahan')
     dokumen = models.FileField(upload_to='berita_acara/', blank=True, null=True,
                                validators=[FileExtensionValidator(['pdf'])],
-                               verbose_name='Dokumen berita acara (PDF)',
-                               help_text='Boleh dikosongkan.')
+                               verbose_name='Dokumen berita acara (PDF)')
     dicatat_oleh = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,
                                      on_delete=models.SET_NULL, related_name='+')
     dicatat_pada = models.DateTimeField(auto_now_add=True)

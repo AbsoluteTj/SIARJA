@@ -155,7 +155,7 @@ class ArsipAdmin(admin.ModelAdmin):
         ('Data arsip', {'fields': (
             'nomor_berkas', 'kode_klasifikasi', 'uraian_informasi', 'kurun_waktu', 'jumlah',
             'tingkat_perkembangan', 'keterangan', 'nomor_definitif_boks', 'lokasi_simpan',
-            'jangka_simpan', 'rak_arsip', 'kategori_arsip', 'file_lampiran', 'jra', 'berita_acara',
+            'jangka_simpan', 'rak_arsip', 'kategori_arsip', 'file_lampiran', 'jra',
         )}),
     )
 
