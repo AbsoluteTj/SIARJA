@@ -157,7 +157,7 @@ def hitung_status_akhir_arsip(arsip, f3_dipakai=False, f4_sejarah=False, f5_perk
         alasan = ('Masa retensi arsip telah habis, JRA berketerangan Musnah, serta tidak ada halangan '
                   'perkara, larangan peraturan, atau nilai guna khusus.')
         rekomendasi = ('Buat berita acara pemusnahan. Persetujuan pemusnahan arsip jika retensi arsip '
-                       'di bawah atau kurang dari 10 tahun, maka persetujuan pemusnahan arsip diajukan atau '
+                       'dibawah atau kurang dari 10 tahun, maka persetujuan pemusnahan arsip diajukan atau '
                        'mendapat persetujuan dari pimpinan daerah/bupati. Sedangkan retensi arsip 10 tahun '
                        'atau lebih maka pemusnahan arsip wajib mendapatkan pertimbangan panitia penilai '
                        'arsip dan persetujuan dari ANRI. Dan setelah pemusnahan dilakukan dokumentasi dan '

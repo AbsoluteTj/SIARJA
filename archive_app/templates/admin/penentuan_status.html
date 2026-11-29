@@ -3,6 +3,115 @@
 
 {% block extrahead %}{{ block.super }}
 <link rel="stylesheet" href="{% static 'admin/css/vendor/select2/select2.min.css' %}">
+<style>
+/* Select2 Dark/Light Mode Contrast Fixes */
+.select2-container .select2-selection--single {
+    height: 38px;
+    background-color: #ffffff !important;
+    border: 1px solid #cccccc !important;
+    border-radius: 4px;
+}
+.select2-container .select2-selection--single .select2-selection__rendered {
+    color: #111827 !important;
+    line-height: 36px;
+    padding-left: 10px;
+    padding-right: 24px;
+}
+.select2-container .select2-selection--single .select2-selection__arrow {
+    height: 36px;
+}
+.select2-dropdown {
+    background-color: #ffffff !important;
+    border: 1px solid #cccccc !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    z-index: 9999;
+}
+.select2-container--default .select2-search--dropdown .select2-search__field {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 4px;
+    padding: 6px 10px;
+    outline: none;
+}
+.select2-results__option {
+    color: #111827 !important;
+    background-color: #ffffff !important;
+    padding: 8px 12px;
+}
+.select2-container--default .select2-results__option--highlighted[aria-selected],
+.select2-container--default .select2-results__option:hover {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+}
+.select2-container--default .select2-results__option[aria-selected="true"] {
+    background-color: #e2e8f0 !important;
+    color: #111827 !important;
+}
+.select2-container--default .select2-results__option--highlighted[aria-selected="true"] {
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+}
+
+/* Contrast Fixes for White Background Containers */
+.siarja-main,
+.siarja-main #content-main {
+    color: #111827 !important;
+}
+.siarja-main h2,
+.siarja-main h3,
+.siarja-main label,
+.siarja-main table,
+.siarja-main tr,
+.siarja-main td,
+.siarja-main th,
+.siarja-main p,
+.siarja-main span,
+.siarja-main ol,
+.siarja-main li {
+    color: #111827;
+}
+.siarja-main textarea,
+.siarja-main input[type="text"],
+.siarja-main select {
+    color: #111827 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+}
+.siarja-main input[type="radio"] {
+    accent-color: #2563eb;
+}
+
+/* 3. Penilaian Admin - Tabel Pertanyaan Kondisi Arsip */
+.penilaian-admin-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.penilaian-admin-table tr:nth-child(odd) {
+    background-color: #ffffff !important;
+}
+.penilaian-admin-table tr:nth-child(even) {
+    background-color: #f9fafb !important;
+}
+.penilaian-admin-table td {
+    border-bottom: 1px solid #e5e7eb !important;
+    padding: 10px 14px !important;
+    color: #111827 !important;
+    font-weight: 500;
+}
+.penilaian-admin-table tr:last-child td {
+    border-bottom: none !important;
+}
+.penilaian-admin-table label {
+    color: #111827 !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+}
+</style>
 <script src="{% static 'admin/js/vendor/jquery/jquery.min.js' %}"></script>
 <script src="{% static 'admin/js/vendor/select2/select2.full.min.js' %}"></script>
 <script src="{% static 'admin/js/jquery.init.js' %}"></script>
@@ -54,38 +163,38 @@
         <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 4px;">
             <label style="font-weight: bold; display: block; margin-bottom: 12px;">3. Penilaian admin</label>
             
-            <table style="width: 100%; border-collapse: collapse;">
-                <tr style="border-bottom: 1px solid #eee;">
-                    <td style="padding: 8px 0;">Masih dipakai untuk kepentingan pemerintah daerah?</td>
-                    <td style="text-align: right; width: 150px;">
+            <table class="penilaian-admin-table">
+                <tr>
+                    <td>Masih dipakai untuk kepentingan pemerintah daerah?</td>
+                    <td style="text-align: right; width: 160px; white-space: nowrap;">
                         <label><input type="radio" name="f3_dipakai" value="ya" {% if jawaban.f3_dipakai == 'ya' %}checked{% endif %}> Ya</label> &nbsp;
                         <label><input type="radio" name="f3_dipakai" value="tidak" {% if jawaban.f3_dipakai != 'ya' %}checked{% endif %}> Tidak</label>
                     </td>
                 </tr>
-                <tr style="border-bottom: 1px solid #eee;">
-                    <td style="padding: 8px 0;">Bernilai sejarah?</td>
-                    <td style="text-align: right;">
+                <tr>
+                    <td>Bernilai sejarah?</td>
+                    <td style="text-align: right; width: 160px; white-space: nowrap;">
                         <label><input type="radio" name="f4_sejarah" value="ya" {% if jawaban.f4_sejarah == 'ya' %}checked{% endif %}> Ya</label> &nbsp;
                         <label><input type="radio" name="f4_sejarah" value="tidak" {% if jawaban.f4_sejarah != 'ya' %}checked{% endif %}> Tidak</label>
                     </td>
                 </tr>
-                <tr style="border-bottom: 1px solid #eee;">
-                    <td style="padding: 8px 0;">Terjerat perkara/kasus/sengketa/perselisihan?</td>
-                    <td style="text-align: right;">
+                <tr>
+                    <td>Terjerat perkara/kasus/sengketa/perselisihan?</td>
+                    <td style="text-align: right; width: 160px; white-space: nowrap;">
                         <label><input type="radio" name="f5_perkara" value="ya" {% if jawaban.f5_perkara == 'ya' %}checked{% endif %}> Ya</label> &nbsp;
                         <label><input type="radio" name="f5_perkara" value="tidak" {% if jawaban.f5_perkara != 'ya' %}checked{% endif %}> Tidak</label>
                     </td>
                 </tr>
-                <tr style="border-bottom: 1px solid #eee;">
-                    <td style="padding: 8px 0;">Dilarang peraturan?</td>
-                    <td style="text-align: right;">
+                <tr>
+                    <td>Dilarang peraturan?</td>
+                    <td style="text-align: right; width: 160px; white-space: nowrap;">
                         <label><input type="radio" name="f6_dilarang" value="ya" {% if jawaban.f6_dilarang == 'ya' %}checked{% endif %}> Ya</label> &nbsp;
                         <label><input type="radio" name="f6_dilarang" value="tidak" {% if jawaban.f6_dilarang != 'ya' %}checked{% endif %}> Tidak</label>
                     </td>
                 </tr>
                 <tr>
-                    <td style="padding: 8px 0;">Nilai guna berkelanjutan dipakai?</td>
-                    <td style="text-align: right;">
+                    <td>Nilai guna berkelanjutan dipakai?</td>
+                    <td style="text-align: right; width: 160px; white-space: nowrap;">
                         <label><input type="radio" name="f7_berkelanjutan" value="ya" {% if jawaban.f7_berkelanjutan == 'ya' %}checked{% endif %}> Ya</label> &nbsp;
                         <label><input type="radio" name="f7_berkelanjutan" value="tidak" {% if jawaban.f7_berkelanjutan != 'ya' %}checked{% endif %}> Tidak</label>
                     </td>
@@ -95,12 +204,12 @@
             <button type="submit" style="margin-top: 15px; background: #417690; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;">Tentukan status akhir</button>
         </div>
 
-        <!-- 4. Hasil & Rekomendasi -->
+        <!-- 4. Hasil Evaluasi Status & Rekomendasi -->
         <div style="padding: 15px; background: #e8f4f8; border: 1px solid #bce8f1; border-radius: 4px;">
-            <h3 style="margin-top: 0; color: #31708f;">
-                4. Hasil Status: 
+            <h3 style="margin-top: 0; color: #1e3a8a;">
+                4. Hasil Evaluasi Status: 
                 {% if hasil_diagnosis %}
-                    <span style="background: {{ warna_status }}; color: white; padding: 3px 8px; border-radius: 3px; font-size: 16px;">{{ hasil_diagnosis.status_akhir }}</span>
+                    <span style="background: {{ warna_status }}; color: #ffffff !important; padding: 3px 8px; border-radius: 3px; font-size: 16px;">{{ hasil_diagnosis.status_akhir }}</span>
                 {% else %}
                     ...
                 {% endif %}

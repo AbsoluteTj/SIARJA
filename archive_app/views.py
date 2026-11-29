@@ -89,4 +89,4 @@ def halaman_penentuan_status(request):
         'daftar_arsip': daftar_arsip,
         'hasil_diagnosis': hasil_diagnosis,
     }
-    return render(request, 'archive_app/penentuan_status.html', context)
+    return render(request, 'admin/penentuan_status.html', context)
