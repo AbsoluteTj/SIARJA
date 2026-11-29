@@ -82,6 +82,35 @@
     accent-color: #2563eb;
 }
 
+/* 2. Informasi JRA (otomatis) */
+.jra-info-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #ffffff !important;
+}
+.jra-info-table tr:nth-child(odd) {
+    background-color: #ffffff !important;
+}
+.jra-info-table tr:nth-child(even) {
+    background-color: #f9fafb !important;
+}
+.jra-info-table td {
+    border-bottom: 1px solid #e5e7eb !important;
+    padding: 10px 14px !important;
+    color: #111827 !important;
+    font-weight: 500;
+}
+.jra-info-table tr:last-child td {
+    border-bottom: none !important;
+}
+.jra-info-table b {
+    color: #111827 !important;
+}
+
 /* 3. Penilaian Admin - Tabel Pertanyaan Kondisi Arsip */
 .penilaian-admin-table {
     width: 100%;
@@ -165,14 +194,14 @@
         <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 4px;">
             <label style="font-weight: bold; display: block; margin-bottom: 8px;">2. Dari tabel JRA (otomatis)</label>
             {% if hasil_diagnosis.info %}
-                <table style="width: 100%; border-collapse: collapse;">
-                    <tr><td style="padding: 4px 0; width: 50%;">Jenis arsip (JRA): <b>{{ hasil_diagnosis.info.jenis_arsip }}</b></td>
+                <table class="jra-info-table">
+                    <tr><td style="width: 50%;">Jenis arsip (JRA): <b>{{ hasil_diagnosis.info.jenis_arsip }}</b></td>
                         <td>Usia arsip: <b>{{ hasil_diagnosis.info.usia_arsip }} tahun</b> (tahun arsip {{ hasil_diagnosis.info.tahun_arsip }})</td></tr>
-                    <tr><td style="padding: 4px 0;">Retensi aktif / inaktif: <b>{{ hasil_diagnosis.info.retensi_aktif }} / {{ hasil_diagnosis.info.retensi_inaktif }} tahun</b></td>
+                    <tr><td>Retensi aktif / inaktif: <b>{{ hasil_diagnosis.info.retensi_aktif }} / {{ hasil_diagnosis.info.retensi_inaktif }} tahun</b></td>
                         <td>Masa retensi: <b>{{ hasil_diagnosis.info.masa_retensi }}</b> (total {{ hasil_diagnosis.info.total_retensi }} tahun)</td></tr>
-                    <tr><td style="padding: 4px 0;" colspan="2">Keterangan JRA: <b>{{ hasil_diagnosis.info.keterangan_teks|default:hasil_diagnosis.info.keterangan_jra }}</b></td></tr>
+                    <tr><td colspan="2">Keterangan JRA: <b>{{ hasil_diagnosis.info.keterangan_teks|default:hasil_diagnosis.info.keterangan_jra }}</b></td></tr>
                     {% if hasil_diagnosis.info.catatan %}
-                    <tr><td colspan="2" style="padding: 4px 0; color: #8a6d3b;">Catatan data JRA: {{ hasil_diagnosis.info.catatan }}</td></tr>
+                    <tr><td colspan="2" style="color: #8a6d3b;">Catatan data JRA: {{ hasil_diagnosis.info.catatan }}</td></tr>
                     {% endif %}
                 </table>
             {% else %}
@@ -268,14 +297,6 @@
                 <label style="font-weight: bold; display: block; margin-bottom: 5px;">Alasan dan rekomendasi:</label>
                 <textarea style="width: 100%; height: 100px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: #fff;" readonly>{% if hasil_diagnosis %}Alasan: {{ hasil_diagnosis.alasan }}&#10;&#10;Rekomendasi: {{ hasil_diagnosis.rekomendasi }}{% else %}Silakan pilih arsip dan klik tombol tentukan status akhir di atas...{% endif %}</textarea>
             </div>
-            {% if hasil_diagnosis.jejak %}
-            <div style="margin-top: 10px;">
-                <label style="font-weight: bold; display: block; margin-bottom: 5px;">Aturan yang dijalankan (Forward Chaining):</label>
-                <ol style="margin: 0; padding-left: 20px;">
-                    {% for j in hasil_diagnosis.jejak %}<li>{{ j }}</li>{% endfor %}
-                </ol>
-            </div>
-            {% endif %}
         </div>
 
     </form>
