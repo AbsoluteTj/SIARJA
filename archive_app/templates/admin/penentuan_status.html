@@ -111,6 +111,27 @@
     font-weight: 500 !important;
     cursor: pointer;
 }
+.badge-status-pakar {
+    color: #ffffff !important;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 16px;
+    display: inline-block;
+    background-color: #7f8c8d;
+}
+.badge-status-tersimpan {
+    color: #ffffff !important;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: bold;
+    display: inline-block;
+    background-color: #7f8c8d;
+}
+.status-bg-musnah { background-color: #c0392b !important; }
+.status-bg-dipermanenkan { background-color: #27ae60 !important; }
+.status-bg-dinilai-kembali { background-color: #e67e22 !important; }
+.status-bg-belum-jatuh-tempo { background-color: #7f8c8d !important; }
+.status-bg-data-belum-lengkap { background-color: #7f8c8d !important; }
 </style>
 <script src="{% static 'admin/js/vendor/jquery/jquery.min.js' %}"></script>
 <script src="{% static 'admin/js/vendor/select2/select2.full.min.js' %}"></script>
@@ -209,7 +230,7 @@
             <h3 style="margin-top: 0; color: #1e3a8a;">
                 4. Hasil Evaluasi Status: 
                 {% if hasil_diagnosis %}
-                    <span style="background: {{ warna_status }}; color: #ffffff !important; padding: 3px 8px; border-radius: 3px; font-size: 16px;">{{ hasil_diagnosis.status_akhir }}</span>
+                    <span class="badge-status-pakar status-bg-{{ hasil_diagnosis.status_akhir|slugify }}">{{ hasil_diagnosis.status_akhir }}</span>
                 {% else %}
                     ...
                 {% endif %}
@@ -218,7 +239,7 @@
             <div style="margin-top: 8px; color: #555;">
                 Status tersimpan saat ini:
                 {% if status_tersimpan %}
-                    <span style="background: {{ warna_tersimpan }}; color: white; padding: 2px 8px; border-radius: 3px; font-weight: bold;">{{ status_tersimpan }}</span>
+                    <span class="badge-status-tersimpan status-bg-{{ status_tersimpan|slugify }}">{{ status_tersimpan }}</span>
                     {% if riwayat_terakhir %}
                         <small>(ditetapkan {{ riwayat_terakhir.dikonfirmasi_pada|date:"d M Y H:i" }}{% if riwayat_terakhir.dikonfirmasi_oleh %} oleh {{ riwayat_terakhir.dikonfirmasi_oleh.get_username }}{% endif %})</small>
                     {% endif %}
@@ -232,8 +253,9 @@
             <input type="hidden" name="status_ditampilkan" value="{{ hasil_diagnosis.status_akhir }}">
             <div style="margin-top: 12px;">
                 {% if bisa_dikonfirmasi %}
-                    <button type="submit" name="aksi" value="konfirmasi"
-                        onclick="return confirm('Simpan keputusan &quot;{{ hasil_diagnosis.status_akhir|escapejs }}&quot; untuk arsip nomor {{ selected_arsip.nomor_berkas|escapejs }}?{% if hasil_diagnosis.status_akhir == 'Musnah' %}\n\nPastikan pemusnahan sudah mendapat persetujuan sesuai ketentuan (Bupati / ANRI).{% endif %}');"
+                    <button type="submit" name="aksi" value="konfirmasi" id="btn-konfirmasi-simpan"
+                        data-status="{{ hasil_diagnosis.status_akhir }}"
+                        data-nomor="{{ selected_arsip.nomor_berkas }}"
                         style="background: #1f4e5f; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;">Konfirmasi dan simpan</button>
                 {% elif sudah_musnah %}
                     <span style="color: #c0392b; font-weight: bold;">Arsip ini sudah berstatus Musnah dan tidak dapat diubah lagi.</span>
@@ -268,6 +290,19 @@ django.jQuery(function ($) {
         language: {
             noResults: function () { return 'Arsip tidak ditemukan'; },
             searching: function () { return 'Mencari...'; }
+        }
+    });
+
+    $('#btn-konfirmasi-simpan').on('click', function (e) {
+        var status = $(this).data('status');
+        var nomor = $(this).data('nomor');
+        var msg = 'Simpan keputusan "' + status + '" untuk arsip nomor ' + nomor + '?';
+        if (status === 'Musnah') {
+            msg += '\n\nPastikan pemusnahan sudah mendapat persetujuan sesuai ketentuan (Bupati / ANRI).';
+        }
+        if (!confirm(msg)) {
+            e.preventDefault();
+            return false;
         }
     });
 });
